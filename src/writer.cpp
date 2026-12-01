@@ -18,16 +18,24 @@ void erase(const Key& key, const wchar_t* name) {
 }
 
 void setup(const std::wstring& path) {
-    Key root, group, deep;
+    Key root, group, deep, retire, obsolete;
     if (root.create(HKEY_CURRENT_USER, path, edit) != REG_CREATED_NEW_KEY)
         check(ERROR_ALREADY_EXISTS, L"RegCreateKeyExW", path, L"INIT");
     group.create(root.handle, L"GroupA", edit);
     deep.create(group.handle, L"Level2", edit);
+    retire.create(root.handle, L"Retire", edit);
+    obsolete.create(group.handle, L"Obsolete", edit);
     put(root, L"Base", 1);
     put(root, L"Drop", 2);
     put(deep, L"Base", 3);
     put(deep, L"Drop", 4);
     log(L"INIT", path);
+}
+
+void erase_key(const Key& parent, const wchar_t* name) {
+    const auto object = parent.name + L"\\" + name;
+    check(RegDeleteKeyW(parent.handle, name), L"RegDeleteKeyW", object, L"REG_DELETE_KEY");
+    log(L"REG_DELETE_KEY", object);
 }
 
 void structural_changes(const std::wstring& path) {
@@ -43,9 +51,11 @@ void structural_changes(const std::wstring& path) {
     put(deep, L"Base", 13);
     erase(root, L"Drop");
     erase(deep, L"Drop");
+    erase_key(root, L"Retire");
+    erase_key(group, L"Obsolete");
     put(deep, L"Temporary", 42);
     erase(deep, L"Temporary");
-    std::wcout << L"SUMMARY profile=structure operations=8\n";
+    std::wcout << L"SUMMARY profile=structure operations=10\n";
 }
 
 void write_values(const std::wstring& path, unsigned count, const std::wstring& profile,

@@ -29,7 +29,7 @@ struct Snapshot {
     std::map<std::pair<std::wstring, std::wstring>, Value> values;
 };
 
-void read_key(HKEY handle, const std::wstring& path, bool tree, Snapshot& state) {
+bool read_key(HKEY handle, const std::wstring& path, bool tree, Snapshot& state) {
     std::vector<wchar_t> name(16384);
     std::vector<BYTE> bytes(256);
     for (DWORD i = 0;;) {
@@ -39,6 +39,7 @@ void read_key(HKEY handle, const std::wstring& path, bool tree, Snapshot& state)
         const LSTATUS status = RegEnumValueW(handle, i, name.data(), &chars,
                                              nullptr, &type, bytes.data(), &size);
         if (status == ERROR_NO_MORE_ITEMS) break;
+        if (path != L"." && missing(status)) return false;
         if (status == ERROR_MORE_DATA && size > bytes.size()) {
             bytes.resize(size);
             continue;
@@ -55,6 +56,7 @@ void read_key(HKEY handle, const std::wstring& path, bool tree, Snapshot& state)
         const LSTATUS status = RegEnumKeyExW(handle, i, child, &chars, nullptr,
                                             nullptr, nullptr, nullptr);
         if (status == ERROR_NO_MORE_ITEMS) break;
+        if (path != L"." && missing(status)) return false;
         check(status, L"RegEnumKeyExW", path, L"SNAPSHOT_SUBKEY");
         const std::wstring child_path = path + L"\\" + std::wstring(child, chars);
         state.keys.insert(child_path);
@@ -64,13 +66,20 @@ void read_key(HKEY handle, const std::wstring& path, bool tree, Snapshot& state)
         subkey.name = child_path;
         const LSTATUS opened = RegOpenKeyExW(handle, child, 0,
             KEY_QUERY_VALUE | KEY_ENUMERATE_SUB_KEYS, &subkey.handle);
-        if (missing(opened)) {
-            state.keys.erase(child_path);
-            continue;
-        }
+        if (missing(opened)) return false;
         check(opened, L"RegOpenKeyExW", child_path, L"SNAPSHOT_OPEN");
-        read_key(subkey.handle, child_path, true, state);
+        if (!read_key(subkey.handle, child_path, true, state)) return false;
     }
+    return true;
+}
+
+Snapshot capture(const Key& root, bool tree) {
+    for (int attempt = 0; attempt < 4; ++attempt) {
+        Snapshot state;
+        if (read_key(root.handle, L".", tree, state)) return state;
+    }
+    check(ERROR_RETRY, L"RegEnumKeyExW/RegOpenKeyExW/RegEnumValueW", root.name, L"SNAPSHOT");
+    return {};
 }
 
 struct Diff {
@@ -137,8 +146,7 @@ int wmain(int argc, wchar_t** argv) {
                   L"RegNotifyChangeKeyValue", path, L"NOTIFY_ARM");
         };
         arm();
-        Snapshot initial;
-        read_key(root.handle, L".", tree, initial);
+        const Snapshot initial = capture(root, tree);
         Snapshot previous = initial;
         log(L"READY", path, L"OK mode=" + mode);
 
@@ -156,8 +164,7 @@ int wmain(int argc, wchar_t** argv) {
                 check(ERROR_INVALID_DATA, L"WaitForSingleObject", path, L"NOTIFY_WAIT");
             ++events;
             arm();
-            Snapshot current;
-            read_key(root.handle, L".", tree, current);
+            Snapshot current = capture(root, tree);
             const Diff delta = compare(previous, current);
             intermediate += delta.total();
             previous = std::move(current);
@@ -165,8 +172,7 @@ int wmain(int argc, wchar_t** argv) {
         }
 
         const auto start = counter();
-        Snapshot final;
-        read_key(root.handle, L".", tree, final);
+        const Snapshot final = capture(root, tree);
         const Diff diff = compare(initial, final);
         const double ms = elapsed_ms(start, counter());
         compare(initial, final, true);

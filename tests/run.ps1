@@ -121,10 +121,13 @@ function Run-Trial($profile, $count, $rep, $delay) {
             Check-Equal 'Mode' $summary.mode $mode
             if ($profile -eq 'structure') {
                 $expected = if ($mode -eq 'tree') { 2 } else { 1 }
-                foreach ($field in @('added', 'modified', 'removed')) {
-                    Check-Equal "$mode $field" ([int]$summary[$field]) $expected
+                Check-Equal "$mode added" ([int]$summary.added) $expected
+                Check-Equal "$mode modified" ([int]$summary.modified) $expected
+                Check-Equal "$mode removed" ([int]$summary.removed) (2 * $expected)
+                Check-Equal "$mode total" ([int]$summary.total) (4 * $expected)
+                if ((Read-Log $file) -notmatch 'FINAL_REMOVE_KEY .*Retire') {
+                    throw 'Direct subkey removal is missing from the final difference.'
                 }
-                Check-Equal "$mode total" ([int]$summary.total) (3 * $expected)
                 if ((Read-Log $file) -match 'FINAL_.*Temporary') {
                     throw 'The transient value appeared in the final difference.'
                 }
@@ -171,12 +174,12 @@ if (!$SkipChecks) {
     $extra = @()
     foreach ($rep in 1..3) {
         $extra += Run-Trial 'child' 10 $rep 5
-        $extra += Run-Trial 'structure' 8 $rep 0
+        $extra += Run-Trial 'structure' 10 $rep 0
         $extra += Run-Trial 'standard' 100 ($rep + 10) 0
     }
     $extra | Export-Csv -NoTypeInformation -Encoding UTF8 (Join-Path $Out 'checks.csv')
     $checks += 'PASS child-only x3: key=0, tree=10 final; key notifications=0'
-    $checks += 'PASS structure x3: key=3, tree=6 final; temporary value absent'
+    $checks += 'PASS structure x3: key=4, tree=8 final; temporary value absent'
     $checks += 'PASS burst x3: key=50, tree=100 final; signals counted separately'
     $file = Join-Path $logs 'missing-monitor.log'
     Run-Exe $monitor @('key', $Student, "missing-$prefix", 200) $file 1
