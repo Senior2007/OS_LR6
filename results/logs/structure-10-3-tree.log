@@ -1,0 +1,15 @@
+[12:10:03.727] REG_OPEN object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK mode=tree
+[12:10:03.727] READY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK mode=tree
+[12:10:03.754] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK delta=7
+[12:10:03.757] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK delta=3
+[12:10:03.757] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK delta=0
+[12:10:05.406] FINAL_ADD_KEY object=.\DirectNew result=OK
+[12:10:05.408] FINAL_ADD_KEY object=.\GroupA\NestedNew result=OK
+[12:10:05.408] FINAL_REMOVE_KEY object=.\GroupA\Obsolete result=OK
+[12:10:05.408] FINAL_REMOVE_KEY object=.\Retire result=OK
+[12:10:05.408] FINAL_MODIFY_VALUE object=.:Base result=OK
+[12:10:05.408] FINAL_MODIFY_VALUE object=.\GroupA\Level2:Base result=OK
+[12:10:05.408] FINAL_REMOVE_VALUE object=.:Drop result=OK
+[12:10:05.408] FINAL_REMOVE_VALUE object=.\GroupA\Level2:Drop result=OK
+SUMMARY mode=tree events=3 intermediate=10 added=2 modified=2 removed=4 total=8 snapshot_ms=0.561792
+[12:10:05.408] FINISH object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-3 result=OK

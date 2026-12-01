@@ -1,0 +1,11 @@
+[12:09:25.102] REG_SET object=GroupA:Item_1 result=OK data=2946214835
+[12:09:25.118] REG_SET object=GroupA:Item_2 result=OK data=2191758409
+[12:09:25.134] REG_SET object=Level2:Item_3 result=OK data=3910599917
+[12:09:25.150] REG_SET object=GroupA:Item_4 result=OK data=211783527
+[12:09:25.166] REG_SET object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2:Item_5 result=OK data=1929016507
+[12:09:25.182] REG_SET object=GroupA:Item_6 result=OK data=76601235
+[12:09:25.198] REG_SET object=Level2:Item_7 result=OK data=1918959992
+[12:09:25.215] REG_SET object=GroupA:Item_8 result=OK data=1224324043
+[12:09:25.231] REG_SET object=Level2:Item_9 result=OK data=1241334425
+[12:09:25.246] REG_SET object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2:Item_10 result=OK data=698359276
+SUMMARY profile=individual operations=10 root=2 child=8 seed=7596

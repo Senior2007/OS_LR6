@@ -1,0 +1,11 @@
+[12:10:01.888] REG_SET object=Level2:Item_1 result=OK data=1
+[12:10:01.903] REG_SET object=Level2:Item_2 result=OK data=2
+[12:10:01.920] REG_SET object=Level2:Item_3 result=OK data=3
+[12:10:01.936] REG_SET object=Level2:Item_4 result=OK data=4
+[12:10:01.952] REG_SET object=Level2:Item_5 result=OK data=5
+[12:10:01.968] REG_SET object=Level2:Item_6 result=OK data=6
+[12:10:01.984] REG_SET object=Level2:Item_7 result=OK data=7
+[12:10:02.000] REG_SET object=Level2:Item_8 result=OK data=8
+[12:10:02.017] REG_SET object=Level2:Item_9 result=OK data=9
+[12:10:02.034] REG_SET object=Level2:Item_10 result=OK data=10
+SUMMARY profile=child operations=10 root=0 child=10 seed=7596

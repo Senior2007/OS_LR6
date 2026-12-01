@@ -1,0 +1,4 @@
+[12:10:01.856] REG_OPEN object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-child-10-3 result=OK mode=key
+[12:10:01.856] READY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-child-10-3 result=OK mode=key
+SUMMARY mode=key events=0 intermediate=0 added=0 modified=0 removed=0 total=0 snapshot_ms=3.015875
+[12:10:03.585] FINISH object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-child-10-3 result=OK

@@ -1,0 +1,24 @@
+[12:09:25.077] REG_OPEN object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK mode=tree
+[12:09:25.077] READY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK mode=tree
+[12:09:25.102] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.118] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.134] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.150] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.166] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.182] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.198] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.215] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.231] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:25.246] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK delta=1
+[12:09:26.796] FINAL_ADD_VALUE object=.:Item_10 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.:Item_5 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA:Item_1 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA:Item_2 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA:Item_4 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA:Item_6 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA:Item_8 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA\Level2:Item_3 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA\Level2:Item_7 result=OK
+[12:09:26.796] FINAL_ADD_VALUE object=.\GroupA\Level2:Item_9 result=OK
+SUMMARY mode=tree events=10 intermediate=10 added=10 modified=0 removed=0 total=10 snapshot_ms=0.464333
+[12:09:26.796] FINISH object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-individual-10-2 result=OK

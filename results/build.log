@@ -1,0 +1,9 @@
+LR6.sln   Release | ARM64
+
+Сборка начата 01.12.2026 12:08:37.
+writer.vcxproj -> C:\Users\Иван\Documents\Lab6V7\bin\ARM64\Release\writer.exe
+monitor.vcxproj -> C:\Users\Иван\Documents\Lab6V7\bin\ARM64\Release\monitor.exe
+Сборка успешно завершена.
+Предупреждений: 0
+Ошибок: 0
+Прошло времени 00:00:20.54

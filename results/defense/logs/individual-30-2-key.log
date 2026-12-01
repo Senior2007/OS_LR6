@@ -1,0 +1,16 @@
+[12:10:11.205] REG_OPEN object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK mode=key
+[12:10:11.205] READY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK mode=key
+[12:10:11.310] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:11.392] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:11.474] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:11.556] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:11.635] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:11.715] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK delta=1
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_10 result=OK
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_15 result=OK
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_20 result=OK
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_25 result=OK
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_30 result=OK
+[12:10:13.492] FINAL_ADD_VALUE object=.:Item_5 result=OK
+SUMMARY mode=key events=6 intermediate=6 added=6 modified=0 removed=0 total=6 snapshot_ms=0.155542
+[12:10:13.494] FINISH object=Software\OSiSP\Lab06\Student_068\Run_7f58aa9db7-individual-30-2 result=OK

@@ -1,0 +1,9 @@
+{
+    "platform":  "UTM aarch64",
+    "os":  "Майкрософт Windows 11 Pro",
+    "version":  "10.0.26200",
+    "logical_processors":  4,
+    "memory_mib":  6135,
+    "visual_studio":  "Insiders [12224.323]",
+    "build":  "Release|ARM64"
+}

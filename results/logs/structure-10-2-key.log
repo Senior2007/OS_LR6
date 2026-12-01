@@ -1,0 +1,12 @@
+[12:09:56.673] REG_OPEN object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK mode=key
+[12:09:56.673] READY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK mode=key
+[12:09:56.705] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK delta=1
+[12:09:56.705] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK delta=2
+[12:09:56.705] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK delta=1
+[12:09:56.705] NOTIFY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK delta=0
+[12:09:58.340] FINAL_ADD_KEY object=.\DirectNew result=OK
+[12:09:58.340] FINAL_REMOVE_KEY object=.\Retire result=OK
+[12:09:58.340] FINAL_MODIFY_VALUE object=.:Base result=OK
+[12:09:58.340] FINAL_REMOVE_VALUE object=.:Drop result=OK
+SUMMARY mode=key events=4 intermediate=4 added=1 modified=1 removed=2 total=4 snapshot_ms=1.503333
+[12:09:58.342] FINISH object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2 result=OK

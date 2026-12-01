@@ -1,0 +1,23 @@
+PASS standard 10 repeat 1
+PASS standard 10 repeat 2
+PASS standard 10 repeat 3
+PASS standard 50 repeat 1
+PASS standard 50 repeat 2
+PASS standard 50 repeat 3
+PASS standard 100 repeat 1
+PASS standard 100 repeat 2
+PASS standard 100 repeat 3
+PASS individual 10 repeat 1
+PASS individual 10 repeat 2
+PASS individual 10 repeat 3
+PASS individual 50 repeat 1
+PASS individual 50 repeat 2
+PASS individual 50 repeat 3
+PASS individual 100 repeat 1
+PASS individual 100 repeat 2
+PASS individual 100 repeat 3
+PASS child-only x3: key=0, tree=10 final; key notifications=0
+PASS structure x3: key=4, tree=8 final; temporary value absent
+PASS burst x3: key=50, tree=100 final; signals counted separately
+PASS missing section: API name, message and code 2
+PASS invalid RUN_ID rejects a backslash

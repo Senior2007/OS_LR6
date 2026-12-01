@@ -1,0 +1,11 @@
+[12:09:56.705] REG_CREATE object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2\DirectNew result=OK
+[12:09:56.705] REG_CREATE object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2\GroupA\NestedNew result=OK
+[12:09:56.705] REG_SET object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2:Base result=OK data=11
+[12:09:56.705] REG_SET object=Level2:Base result=OK data=13
+[12:09:56.705] REG_DELETE_VALUE object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2:Drop result=OK
+[12:09:56.705] REG_DELETE_VALUE object=Level2:Drop result=OK
+[12:09:56.705] REG_DELETE_KEY object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-structure-10-2\Retire result=OK
+[12:09:56.705] REG_DELETE_KEY object=GroupA\Obsolete result=OK
+[12:09:56.705] REG_SET object=Level2:Temporary result=OK data=42
+[12:09:56.705] REG_DELETE_VALUE object=Level2:Temporary result=OK
+SUMMARY profile=structure operations=10

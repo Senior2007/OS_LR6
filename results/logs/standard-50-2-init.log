@@ -1,0 +1,5 @@
+[12:09:06.644] REG_SET object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-standard-50-2:Base result=OK data=1
+[12:09:06.644] REG_SET object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-standard-50-2:Drop result=OK data=2
+[12:09:06.644] REG_SET object=Level2:Base result=OK data=3
+[12:09:06.644] REG_SET object=Level2:Drop result=OK data=4
+[12:09:06.644] INIT object=Software\OSiSP\Lab06\Student_068\Run_8408cf3b7d-standard-50-2 result=OK
