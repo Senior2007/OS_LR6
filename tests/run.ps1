@@ -20,20 +20,43 @@ $prefix = [guid]::NewGuid().ToString('N').Substring(0, 10)
 $rows = @()
 $checks = @()
 
-function Read-Log($path) {
-    try { [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8) }
-    catch [IO.IOException] { '' }
+function Read-Log($path) { [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8) }
+
+function Start-Exe($exe, $arguments) {
+    $info = New-Object Diagnostics.ProcessStartInfo
+    $info.FileName = $exe
+    $info.Arguments = $arguments -join ' '
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.RedirectStandardOutput = $true
+    $info.StandardOutputEncoding = [Text.Encoding]::UTF8
+    [Diagnostics.Process]::Start($info)
 }
 
 function Run-Exe($exe, $arguments, $logPath, $expected = 0) {
-    $process = Start-Process -FilePath $exe -ArgumentList $arguments -NoNewWindow -PassThru `
-                             -RedirectStandardOutput $logPath
+    $process = Start-Exe $exe $arguments
     try {
+        $contents = $process.StandardOutput.ReadToEnd()
         $process.WaitForExit()
+        [IO.File]::WriteAllText($logPath, $contents)
         if ($process.ExitCode -ne $expected) {
-            throw "$($process.ExitCode) (expected $expected): $(Read-Log $logPath)"
+            throw "$($process.ExitCode) (expected $expected): $contents"
         }
     } finally { $process.Dispose() }
+}
+
+function Wait-Ready($process, $mode) {
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $ready = [Diagnostics.Stopwatch]::StartNew()
+    do {
+        $next = $process.StandardOutput.ReadLineAsync()
+        if (!$next.Wait([Math]::Max(0, 3000 - [int]$ready.ElapsedMilliseconds)) -or
+            $null -eq $next.Result) {
+            throw "Monitor $mode did not reach READY. $($lines -join ' ')"
+        }
+        $lines.Add($next.Result)
+    } until ($next.Result -match '^\[.+?\] READY ')
+    ($lines -join "`r`n") + "`r`n"
 }
 
 function Check-Equal($label, $actual, $expected) {
@@ -60,21 +83,15 @@ function Run-Trial($profile, $count, $rep, $delay) {
     }
     Run-Exe $writer @('init', $Student, $run) (Join-Path $logs "$name-init.log")
     $processes = @{}
+    $headers = @{}
+    $output = @{}
     try {
         foreach ($mode in @('key', 'tree')) {
-            $file = Join-Path $logs "$name-$mode.log"
-            $processes[$mode] = Start-Process -FilePath $monitor -NoNewWindow -PassThru `
-                -ArgumentList @($mode, $Student, $run, $duration) -RedirectStandardOutput $file
+            $processes[$mode] = Start-Exe $monitor @($mode, $Student, $run, $duration)
         }
         foreach ($mode in @('key', 'tree')) {
-            $file = Join-Path $logs "$name-$mode.log"
-            $ready = [Diagnostics.Stopwatch]::StartNew()
-            while ((Read-Log $file) -notmatch '(?m)^\[.+?\] READY ') {
-                if ($processes[$mode].HasExited -or $ready.ElapsedMilliseconds -gt 3000) {
-                    throw "Monitor $mode did not reach READY. $(Read-Log $file)"
-                }
-                Start-Sleep -Milliseconds 10
-            }
+            $headers[$mode] = Wait-Ready $processes[$mode] $mode
+            $output[$mode] = $processes[$mode].StandardOutput.ReadToEndAsync()
         }
 
         $writeLog = Join-Path $logs "$name-writer.log"
@@ -98,6 +115,7 @@ function Run-Trial($profile, $count, $rep, $delay) {
             $process = $processes[$mode]
             $process.WaitForExit()
             $file = Join-Path $logs "$name-$mode.log"
+            [IO.File]::WriteAllText($file, $headers[$mode] + $output[$mode].Result)
             Check-Equal "$mode exit" $process.ExitCode 0
             $summary = Summary $file
             Check-Equal 'Mode' $summary.mode $mode
