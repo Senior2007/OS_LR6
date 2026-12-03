@@ -4,3 +4,5 @@ obj/
 *.user
 results/rerun/
 results/defense/
+.DS_Store
+__pycache__/
